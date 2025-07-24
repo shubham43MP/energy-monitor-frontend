@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { registerUser } from '../services/authService';
 import { AxiosError } from 'axios';
+import { registerSchema } from '../schemas/validation/registerSchema';
+import InputField from '../components/InputField/InputField';
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -10,21 +12,31 @@ export default function Register() {
     password: '',
   });
 
-  const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [generalError, setGeneralError] = useState('');
   const navigate = useNavigate();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setFieldErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setGeneralError('');
+    setFieldErrors({});
 
-    const { username, email, password } = formData;
+    const { error: validationError } = registerSchema.validate(formData, {
+      abortEarly: false,
+    });
 
-    if (!username || !email || !password) {
-      setError('All fields are required.');
+    if (validationError) {
+      const errors: Record<string, string> = {};
+      validationError.details.forEach((d) => {
+        if (d.path[0]) errors[d.path[0] as string] = d.message;
+      });
+      setFieldErrors(errors);
       return;
     }
 
@@ -33,11 +45,10 @@ export default function Register() {
       navigate('/');
     } catch (err) {
       if (err instanceof AxiosError && err.response?.data?.error) {
-        setError(err.response.data.error);
+        setGeneralError(err.response.data.error);
       } else {
-        setError('Something went wrong. Please try again.');
+        setGeneralError('Something went wrong. Please try again.');
       }
-      console.log(err);
     }
   };
 
@@ -49,39 +60,35 @@ export default function Register() {
       >
         <h2 className="text-2xl font-bold mb-4 text-center">Register</h2>
 
-        {error && (
-          <div className="text-red-600 text-sm mb-4 text-center">{error}</div>
+        {generalError && (
+          <div className="text-red-600 text-sm mb-4 text-center">
+            {generalError}
+          </div>
         )}
 
-        <input
-          type="text"
+        <InputField
           name="username"
-          className="border p-2 w-full mb-2 rounded"
           placeholder="Username"
           value={formData.username}
           onChange={handleChange}
-          required
+          error={fieldErrors.username}
         />
 
-        <input
-          type="email"
+        <InputField
           name="email"
-          className="border p-2 w-full mb-2 rounded"
           placeholder="Email"
           value={formData.email}
           onChange={handleChange}
-          required
+          error={fieldErrors.email}
         />
 
-        <input
+        <InputField
           name="password"
-          className="border p-2 w-full mb-4 rounded"
-          type="password"
           placeholder="Password"
+          type="password"
           value={formData.password}
           onChange={handleChange}
-          required
-          minLength={6}
+          error={fieldErrors.password}
         />
 
         <button

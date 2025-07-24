@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getDevices } from '../services/deviceService';
+import ChatBot from '../components/ChatBot';
 
 type Device = {
   id: string;
@@ -38,6 +39,7 @@ export default function Devices() {
           </div>
         ))}
       </div>
+      <ChatBot />
     </div>
   );
 }
