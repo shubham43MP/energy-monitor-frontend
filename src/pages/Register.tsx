@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { registerUser } from '../services/authService';
+import { AxiosError } from 'axios';
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -31,7 +32,11 @@ export default function Register() {
       await registerUser(formData);
       navigate('/');
     } catch (err) {
-      setError('Registration failed. Please try again.');
+      if (err instanceof AxiosError && err.response?.data?.error) {
+        setError(err.response.data.error);
+      } else {
+        setError('Something went wrong. Please try again.');
+      }
       console.log(err);
     }
   };

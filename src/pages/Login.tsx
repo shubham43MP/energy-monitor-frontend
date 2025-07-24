@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { loginUser } from '../services/authService';
+import { AxiosError } from 'axios';
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -38,8 +39,12 @@ export default function Login() {
       setToken(token);
       navigate('/devices');
     } catch (err) {
+      if (err instanceof AxiosError && err.response?.data?.message) {
+        setError(err.response.data.message);
+      } else {
+        setError('Login failed. Please check your credentials.');
+      }
       console.log(err);
-      setError('Login failed. Please check your credentials.');
     }
   };
 
