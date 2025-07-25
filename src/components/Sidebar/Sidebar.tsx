@@ -23,7 +23,7 @@ export default function Sidebar({ collapsed, toggleSidebar }: SidebarProps) {
       {!collapsed && (
         <ul className="space-y-4">
           <li>
-            <Link to="/" className="hover:underline">
+            <Link to="/devices" className="hover:underline">
               Dashboard
             </Link>
           </li>

@@ -14,9 +14,9 @@ export default function AppRoutes() {
     <Router>
       {token && <Header />}
       <Routes>
-        <Route path="/aa" element={<Login />} />
+        <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/" element={<Devices />} />
+        <Route path="/devices" element={<Devices />} />
         <Route path="/devices/:id" element={<DeviceDetail />} />
         <Route path="/create-device" element={<CreateDevice />} />
         <Route path="/create-telemetry" element={<CreateTelemetry />} />

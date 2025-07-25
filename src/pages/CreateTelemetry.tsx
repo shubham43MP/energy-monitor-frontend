@@ -3,6 +3,7 @@ import SidebarLayout from '../components/layouts/SidebarLayout';
 import { FiUploadCloud } from 'react-icons/fi';
 import Papa from 'papaparse';
 import { uploadTelemetryData } from '../services/deviceService';
+import Button from '../components/Button/Button';
 
 export type TelemetryEntry = {
   deviceId: number;
@@ -68,7 +69,7 @@ export default function CreateTelemetry() {
 
     try {
       const response = await uploadTelemetryData(entries);
-      if (response.ok) {
+      if (response) {
         alert('Telemetry data sent successfully!');
         setFile(null);
         setEntries(null);
@@ -111,14 +112,9 @@ export default function CreateTelemetry() {
             </p>
           </div>
         )}
-
-        <button
-          onClick={handleUpload}
-          disabled={isSubmitting || !entries}
-          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
+        <Button onClick={handleUpload} disabled={isSubmitting || !entries}>
           {isSubmitting ? 'Uploading...' : 'Upload Telemetry Data'}
-        </button>
+        </Button>
       </div>
     </SidebarLayout>
   );
