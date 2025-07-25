@@ -10,6 +10,7 @@ import mainImage from './../assets/mainImage.png';
 import Iphone from '../components/icons/Iphone';
 import Google from '../components/icons/Google';
 import Button from '../components/Button/Button';
+
 export default function Login() {
   const [formData, setFormData] = useState({
     email: '',

@@ -1,7 +1,7 @@
 import axios from 'axios';
 // http://192.168.1.100:3000
 const BASE_URL =
-  //   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+  //   import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api/v1';
   import.meta.env.VITE_API_BASE_URL || 'http://192.168.29.135:3001/api/v1';
 export const api = axios.create({
   baseURL: BASE_URL,

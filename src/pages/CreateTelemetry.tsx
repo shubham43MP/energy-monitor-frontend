@@ -4,12 +4,7 @@ import { FiUploadCloud } from 'react-icons/fi';
 import Papa from 'papaparse';
 import { uploadTelemetryData } from '../services/deviceService';
 import Button from '../components/Button/Button';
-
-export type TelemetryEntry = {
-  deviceId: number;
-  energyWatts: number;
-  timestamp: string;
-};
+import type { TelemetryEntry } from '../types/types';
 
 export default function CreateTelemetry() {
   const [file, setFile] = useState<File | null>(null);

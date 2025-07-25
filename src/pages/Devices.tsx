@@ -3,12 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { getDevices } from '../services/deviceService';
 import ChatBot from '../components/ChatBot/ChatBot';
 import SidebarLayout from '../components/layouts/SidebarLayout';
-
-export type Device = {
-  id: string;
-  name: string;
-  type: string;
-};
+import type { Device } from '../types/types';
 
 export default function Devices() {
   const [devices, setDevices] = useState<Device[]>([]);

@@ -1,4 +1,4 @@
-import type { TelemetryEntry } from '../pages/CreateTelemetry';
+import type { TelemetryEntry } from '../types/types';
 import { api } from './api';
 
 export const getDevices = async () => {
