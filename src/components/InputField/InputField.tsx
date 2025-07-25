@@ -23,7 +23,10 @@ export const InputField = ({
 }: InputFieldProps) => {
   return (
     <div className="mb-4">
-      <label className="block text-sm font-medium text-gray-700 mb-1">
+      <label
+        htmlFor={name}
+        className="block text-sm font-medium text-gray-700 mb-1"
+      >
         {label}
       </label>
       <div
@@ -31,6 +34,7 @@ export const InputField = ({
       >
         {icon && <span className="mr-2 text-gray-500">{icon}</span>}
         <input
+          id={name}
           type={type}
           name={name}
           value={value}
