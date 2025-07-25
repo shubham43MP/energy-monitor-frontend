@@ -1,7 +1,9 @@
+// src/pages/Devices.tsx
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getDevices } from '../services/deviceService';
 import ChatBot from '../components/ChatBot/ChatBot';
+import SidebarLayout from '../components/layouts/SidebarLayout';
 
 type Device = {
   id: string;
@@ -26,7 +28,7 @@ export default function Devices() {
   }, []);
 
   return (
-    <div className="p-4">
+    <SidebarLayout>
       <h2 className="text-2xl font-bold mb-4">My Devices</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {devices.map((device) => (
@@ -40,6 +42,6 @@ export default function Devices() {
         ))}
       </div>
       <ChatBot />
-    </div>
+    </SidebarLayout>
   );
 }
