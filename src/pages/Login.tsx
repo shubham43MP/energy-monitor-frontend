@@ -1,11 +1,14 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { loginUser } from '../services/authService';
 import { AxiosError } from 'axios';
 import { loginSchema } from '../schemas/validation/loginSchema';
-import InputField from '../components/InputField/InputField';
-
+import { InputField } from '../components/InputField/InputField';
+import { FaEnvelope, FaLock } from 'react-icons/fa';
+import mainImage from './../assets/mainImage.png';
+import Iphone from '../components/icons/Iphone';
+import Google from '../components/icons/Google';
 export default function Login() {
   const [formData, setFormData] = useState({
     email: '',
@@ -61,40 +64,67 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white shadow-lg rounded-lg p-6 w-full max-w-md"
-      >
-        <h2 className="text-2xl font-bold mb-4 text-center">Login</h2>
+    <div className="min-h-screen grid grid-cols-1 md:grid-cols-2">
+      <div className="hidden md:flex bg-black items-center justify-center">
+        <img src={mainImage} alt="Visual" className="w-[80%]" />
+      </div>
 
+      <div className="flex flex-col justify-center px-20 md:px-20 lg:px-32 xl:px-60 py-8">
+        <h2 className="flex justify-center text-3xl font-bold mb-6">Log in</h2>
         {error && (
-          <div className="text-red-600 text-sm mb-3 text-center">{error}</div>
+          <div className="text-red-600 text-sm mb-4 text-center">{error}</div>
         )}
+        <form onSubmit={handleSubmit}>
+          <InputField
+            label="Email Address"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            error={fieldErrors.email}
+            icon={<FaEnvelope />}
+          />
+          <InputField
+            label="Password"
+            name="password"
+            type="password"
+            value={formData.password}
+            onChange={handleChange}
+            error={fieldErrors.password}
+            icon={<FaLock />}
+          />
 
-        <InputField
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          error={fieldErrors.email}
-        />
+          <button
+            type="submit"
+            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 cursor-pointer"
+          >
+            Login
+          </button>
 
-        <InputField
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          error={fieldErrors.password}
-        />
-        <button
-          className="bg-blue-600 text-white px-4 py-2 rounded w-full"
-          type="submit"
-        >
-          Login
-        </button>
-      </form>
+          <div className="flex items-center my-6">
+            <hr className="flex-grow border-t" />
+            <span className="mx-4 text-gray-400">Or</span>
+            <hr className="flex-grow border-t" />
+          </div>
+
+          <div className="flex gap-4 text-sm justify-between">
+            <button className="flex-1 border rounded py-1 flex items-center justify-center gap-2">
+              <Iphone className="w-10" />
+              Login with Apple
+            </button>
+            <button className="flex-1 border rounded py-1 flex items-center justify-center gap-2">
+              <Google className="w-8 h-5" />
+              Login with Google
+            </button>
+          </div>
+        </form>
+
+        <p className="text-sm text-center mt-6 text-gray-400">
+          Don’t have an account?{' '}
+          <Link to="/register" className="text-blue-600 hover:underline">
+            Register
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

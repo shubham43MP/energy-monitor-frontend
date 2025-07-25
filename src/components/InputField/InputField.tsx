@@ -1,33 +1,45 @@
 import React from 'react';
 
 type InputFieldProps = {
+  label: string;
   type?: string;
   name: string;
   value: string;
-  placeholder?: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
   error?: string;
+  icon?: React.ReactNode;
 };
 
-export default function InputField({
+export const InputField = ({
+  label,
   type = 'text',
   name,
   value,
-  placeholder,
   onChange,
+  onBlur,
   error,
-}: InputFieldProps) {
+  icon,
+}: InputFieldProps) => {
   return (
     <div className="mb-4">
-      <input
-        type={type}
-        name={name}
-        placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-        className={`border p-2 w-full rounded ${error ? 'border-red-500' : ''}`}
-      />
-      {error && <p className="text-red-600 text-sm mt-1">{error}</p>}
+      <label className="block text-sm font-medium text-gray-700 mb-1">
+        {label}
+      </label>
+      <div
+        className={`flex items-center border rounded px-3 py-2 ${error ? 'border-red-500' : 'border-gray-300'}`}
+      >
+        {icon && <span className="mr-2 text-gray-500">{icon}</span>}
+        <input
+          type={type}
+          name={name}
+          value={value}
+          onChange={onChange}
+          onBlur={onBlur}
+          className="w-full outline-none bg-transparent"
+        />
+      </div>
+      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
     </div>
   );
-}
+};
