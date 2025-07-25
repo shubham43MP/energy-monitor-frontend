@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getDevices } from '../services/deviceService';
-import ChatBot from '../components/ChatBot';
+import ChatBot from '../components/ChatBot/ChatBot';
 
 type Device = {
   id: string;

@@ -9,6 +9,7 @@ import { FaEnvelope, FaLock } from 'react-icons/fa';
 import mainImage from './../assets/mainImage.png';
 import Iphone from '../components/icons/Iphone';
 import Google from '../components/icons/Google';
+import Button from '../components/Button/Button';
 export default function Login() {
   const [formData, setFormData] = useState({
     email: '',
@@ -92,13 +93,9 @@ export default function Login() {
             error={fieldErrors.password}
             icon={<FaLock />}
           />
-
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 cursor-pointer"
-          >
+          <Button type="submit" variant="primary">
             Login
-          </button>
+          </Button>
 
           <div className="flex items-center my-6">
             <hr className="flex-grow border-t" />
@@ -107,14 +104,20 @@ export default function Login() {
           </div>
 
           <div className="flex gap-4 text-sm justify-between">
-            <button className="flex-1 border rounded py-1 flex items-center justify-center gap-2">
+            <Button
+              variant="outline"
+              className="flex justify-center items-center"
+            >
               <Iphone className="w-10" />
               Login with Apple
-            </button>
-            <button className="flex-1 border rounded py-1 flex items-center justify-center gap-2">
+            </Button>
+            <Button
+              variant="outline"
+              className="flex justify-center items-center"
+            >
               <Google className="w-8 h-5" />
               Login with Google
-            </button>
+            </Button>
           </div>
         </form>
 

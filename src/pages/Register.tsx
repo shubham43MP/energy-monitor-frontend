@@ -8,6 +8,7 @@ import { FaEnvelope, FaLock, FaUser } from 'react-icons/fa';
 import mainImage from './../assets/mainImage.png';
 import Iphone from '../components/icons/Iphone';
 import Google from '../components/icons/Google';
+import Button from '../components/Button/Button';
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -97,13 +98,9 @@ export default function Register() {
             error={fieldErrors.password}
           />
 
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 cursor-pointer"
-          >
+          <Button type="submit" variant="primary">
             Sign up
-          </button>
-
+          </Button>
           <div className="flex items-center my-6">
             <hr className="flex-grow border-t" />
             <span className="mx-4 text-gray-400">Or</span>
@@ -111,14 +108,20 @@ export default function Register() {
           </div>
 
           <div className="flex gap-4 text-sm justify-between">
-            <button className="flex-1 border rounded py-1 flex items-center justify-center gap-2">
+            <Button
+              variant="outline"
+              className="flex justify-center items-center"
+            >
               <Iphone className="w-10" />
-              Login with Apple
-            </button>
-            <button className="flex-1 border rounded py-1 flex items-center justify-center gap-2">
+              Sign up with Apple
+            </Button>
+            <Button
+              variant="outline"
+              className="flex justify-center items-center"
+            >
               <Google className="w-8 h-5" />
-              Login with Google
-            </button>
+              Sign up with Google
+            </Button>
           </div>
         </form>
 
