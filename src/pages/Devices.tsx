@@ -4,7 +4,7 @@ import { getDevices } from '../services/deviceService';
 import ChatBot from '../components/ChatBot/ChatBot';
 import SidebarLayout from '../components/layouts/SidebarLayout';
 
-type Device = {
+export type Device = {
   id: string;
   name: string;
   type: string;
@@ -44,7 +44,7 @@ export default function Devices() {
         ))}
       </div>
 
-      <ChatBot />
+      <ChatBot devices={devices} />
     </SidebarLayout>
   );
 }
