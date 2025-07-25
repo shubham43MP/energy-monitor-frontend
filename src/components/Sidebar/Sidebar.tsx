@@ -33,8 +33,8 @@ export default function Sidebar({ collapsed, toggleSidebar }: SidebarProps) {
             </Link>
           </li>
           <li>
-            <Link to="/settings" className="hover:underline">
-              Settings
+            <Link to="/create-telemetry" className="hover:underline">
+              Create telemetry
             </Link>
           </li>
         </ul>

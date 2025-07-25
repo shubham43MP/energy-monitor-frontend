@@ -6,6 +6,7 @@ import DeviceDetail from './pages/DeviceDetail';
 import Header from './components/Header/Header';
 import { useAuth } from './context/AuthContext';
 import CreateDevice from './pages/CreateDevice';
+import CreateTelemetry from './pages/CreateTelemetry';
 
 export default function AppRoutes() {
   const { token } = useAuth();
@@ -18,6 +19,7 @@ export default function AppRoutes() {
         <Route path="/" element={<Devices />} />
         <Route path="/devices/:id" element={<DeviceDetail />} />
         <Route path="/create-device" element={<CreateDevice />} />
+        <Route path="/create-telemetry" element={<CreateTelemetry />} />
       </Routes>
     </Router>
   );
