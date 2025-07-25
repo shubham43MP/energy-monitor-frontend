@@ -1,44 +1,21 @@
-# ⚡ React + TypeScript + Vite Boilerplate
+# ⚡ Smart Energy Dashboard (Frontend)
 
-A fully-configured modern frontend boilerplate using React, TypeScript, Vite, pnpm, Prettier, Husky, and recommended best practices. Focused on performance, consistency, and team collaboration.
+A React-based frontend application that allows users to monitor device energy consumption and ask natural-language questions like:
 
----
+- “How much energy did my AC use last week?”
+- “What’s my highest-consuming device today?”
 
-## 📦 Tech Stack
+## ✨ Features
 
-- ⚡ [Vite](https://vitejs.dev/)
-- ⚛️ [React](https://reactjs.org/)
-- ✨ [TypeScript](https://www.typescriptlang.org/)
-- 📦 [pnpm](https://pnpm.io/)
-- 🎨 [Prettier](https://prettier.io/)
-- 🐶 [Husky](https://typicode.github.io/husky/)
+- 📊 Real-time energy usage chart with time-series breakdown
+- 💬 Conversational AI interface for natural-language queries
+- 🔍 Device-level consumption insights
+- 📦 Built with React, TypeScript, Recharts, and OpenAI API
 
----
+# Install dependencies
 
-### ✅ Clone and start the app
-
-```
-git clone git@github.com:shubham43MP/fe-boilerplate.git
-```
-
-```bash
-cd fe-boilerplate
 pnpm install
-```
 
----
+# Run local server
 
-## ▶️ How to Run
-
-```bash
-pnpm install     # install dependencies
-pnpm dev         # start development server
-pnpm lint        # run ESLint
-pnpm format      # format code using Prettier
-```
-
-## 📄 License
-
-MIT
-
-> 🛠️ Managed using `pnpm@10.12.4`
+npm run dev
