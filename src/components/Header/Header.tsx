@@ -14,7 +14,10 @@ export default function Header() {
     <header className="flex justify-between items-center px-4 py-2 shadow">
       <h1 className="text-xl font-bold">Smart Energy Monitor</h1>
       <nav>
-        <Button variant="danger" className="p-2" onClick={handleLogout}>
+        <Button
+          className="p-2 bg-slate-800 hover:bg-slate-600"
+          onClick={handleLogout}
+        >
           Logout
         </Button>
       </nav>
