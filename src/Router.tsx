@@ -19,7 +19,7 @@ export default function AppRoutes() {
         <Route path="/devices" element={<Devices />} />
         <Route path="/devices/:id" element={<DeviceDetail />} />
         <Route path="/create-device" element={<CreateDevice />} />
-        <Route path="/create-telemetry" element={<CreateTelemetry />} />
+        <Route path="/create-telemetry/:id" element={<CreateTelemetry />} />
       </Routes>
     </Router>
   );

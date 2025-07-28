@@ -5,12 +5,13 @@ import Papa from 'papaparse';
 import { uploadTelemetryData } from '../services/deviceService';
 import Button from '../components/Button/Button';
 import type { TelemetryEntry } from '../types/types';
+import { useParams } from 'react-router-dom';
 
 export default function CreateTelemetry() {
   const [file, setFile] = useState<File | null>(null);
   const [entries, setEntries] = useState<TelemetryEntry[] | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  const { id } = useParams<{ id: string }>();
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
@@ -27,7 +28,10 @@ export default function CreateTelemetry() {
         if (selectedFile.type === 'application/json') {
           const parsed = JSON.parse(content as string);
           if (parsed.entries) {
-            setEntries(parsed.entries);
+            const filtered = parsed.entries.filter(
+              (entry: TelemetryEntry) => String(entry.deviceId) === id
+            );
+            setEntries(filtered);
           } else {
             alert('Invalid JSON format: "entries" array not found.');
           }
@@ -39,7 +43,10 @@ export default function CreateTelemetry() {
             header: true,
             skipEmptyLines: true,
             complete: (results) => {
-              setEntries(results.data);
+              const filtered = results.data.filter(
+                (entry) => String(entry.deviceId) === id
+              );
+              setEntries(filtered);
             },
           });
         } else {

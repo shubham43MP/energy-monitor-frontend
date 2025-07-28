@@ -13,15 +13,25 @@ type SidebarProps = {
   toggleSidebar: () => void;
 };
 
-const navItems = [
-  { label: 'Dashboard', to: '/devices', icon: <FaTachometerAlt /> },
-  { label: 'Create Device', to: '/create-device', icon: <FaPlusCircle /> },
-  { label: 'Create Telemetry', to: '/create-telemetry', icon: <FaDatabase /> },
-];
-
 export default function Sidebar({ collapsed, toggleSidebar }: SidebarProps) {
   const location = useLocation();
-
+  const deviceIdMatch = location.pathname.match(
+    /^\/(?:devices|create-telemetry)\/(\d+)$/
+  );
+  const deviceId = deviceIdMatch ? deviceIdMatch[1] : null;
+  const navItems = [
+    { label: 'Dashboard', to: '/devices', icon: <FaTachometerAlt /> },
+    { label: 'Create Device', to: '/create-device', icon: <FaPlusCircle /> },
+    ...(deviceId
+      ? [
+          {
+            label: 'Create Telemetry',
+            to: `/create-telemetry/${deviceId}`,
+            icon: <FaDatabase />,
+          },
+        ]
+      : []),
+  ];
   return (
     <aside
       className={`bg-slate-800 text-white fixed top-14 h-screen p-4 transition-all duration-300 ease-in-out ${
