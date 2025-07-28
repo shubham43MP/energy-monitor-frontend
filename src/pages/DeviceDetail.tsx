@@ -10,7 +10,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from 'recharts';
-import SidebarLayout from '../components/layouts/SidebarLayout';
+import { SidebarLayout } from '../components';
 
 type TelemetryEntry = {
   id: number;

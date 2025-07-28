@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import SidebarLayout from '../components/layouts/SidebarLayout';
 import { FiUploadCloud } from 'react-icons/fi';
 import Papa from 'papaparse';
 import { uploadTelemetryData } from '../services/deviceService';
-import Button from '../components/Button/Button';
 import type { TelemetryEntry } from '../types/types';
 import { useParams } from 'react-router-dom';
+import { Button, SidebarLayout } from '../components';
 
 export default function CreateTelemetry() {
   const [file, setFile] = useState<File | null>(null);

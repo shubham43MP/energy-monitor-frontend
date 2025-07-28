@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getDevices } from '../services/deviceService';
-import ChatBot from '../components/ChatBot/ChatBot';
-import SidebarLayout from '../components/layouts/SidebarLayout';
 import type { Device } from '../types/types';
+import { ChatBot, SidebarLayout } from '../components';
 
 export default function Devices() {
   const [devices, setDevices] = useState<Device[]>([]);

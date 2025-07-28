@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import SidebarLayout from '../components/layouts/SidebarLayout';
-import { InputField } from '../components/InputField/InputField';
-import Button from '../components/Button/Button';
 import { createDevice } from '../services/deviceService';
 import { deviceSchema } from '../schemas/validation/deviceSchema';
+import { Button, InputField, SidebarLayout } from '../components';
 
 export default function CreateDevice() {
   const [formData, setFormData] = useState({ name: '', type: '' });

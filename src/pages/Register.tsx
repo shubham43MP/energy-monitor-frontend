@@ -3,12 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../services/authService';
 import { AxiosError } from 'axios';
 import { registerSchema } from '../schemas/validation/registerSchema';
-import { InputField } from '../components/InputField/InputField';
 import { FaEnvelope, FaLock, FaUser } from 'react-icons/fa';
 import mainImage from './../assets/mainImage.png';
-import Iphone from '../components/icons/Iphone';
-import Google from '../components/icons/Google';
-import Button from '../components/Button/Button';
+import { Button, Google, InputField, Iphone } from '../components';
 
 export default function Register() {
   const [formData, setFormData] = useState({

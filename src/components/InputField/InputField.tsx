@@ -11,7 +11,7 @@ type InputFieldProps = {
   icon?: React.ReactNode;
 };
 
-export const InputField = ({
+const InputField = ({
   label,
   type = 'text',
   name,
@@ -47,3 +47,5 @@ export const InputField = ({
     </div>
   );
 };
+
+export default InputField;

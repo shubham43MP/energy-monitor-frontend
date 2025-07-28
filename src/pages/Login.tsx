@@ -4,12 +4,9 @@ import { useAuth } from '../context/AuthContext';
 import { loginUser } from '../services/authService';
 import { AxiosError } from 'axios';
 import { loginSchema } from '../schemas/validation/loginSchema';
-import { InputField } from '../components/InputField/InputField';
 import { FaEnvelope, FaLock } from 'react-icons/fa';
 import mainImage from './../assets/mainImage.png';
-import Iphone from '../components/icons/Iphone';
-import Google from '../components/icons/Google';
-import Button from '../components/Button/Button';
+import { Button, Google, InputField, Iphone } from '../components';
 
 export default function Login() {
   const [formData, setFormData] = useState({
