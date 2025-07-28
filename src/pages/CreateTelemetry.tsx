@@ -94,27 +94,42 @@ export default function CreateTelemetry() {
           <h2 className="text-2xl font-bold">Upload Telemetry Data</h2>
         </div>
 
-        <input
-          type="file"
-          accept=".json,.csv"
-          onChange={handleFileChange}
-          className="mb-4 block w-full"
-        />
+        <label
+          htmlFor="file-upload"
+          className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-blue-400 rounded-lg cursor-pointer bg-blue-50 hover:bg-blue-100 transition"
+        >
+          <FiUploadCloud className="text-4xl text-blue-600 mb-2" />
+          <p className="text-sm text-blue-700 font-semibold">
+            Click or drag file to upload
+          </p>
+          <p className="text-xs text-blue-500">Supported: .json, .csv</p>
+          <input
+            id="file-upload"
+            type="file"
+            accept=".json,.csv"
+            onChange={handleFileChange}
+            className="hidden"
+          />
+        </label>
 
         {file && (
-          <div className="text-sm text-gray-700 mb-4">
+          <div className="mt-4 p-4 bg-gray-50 border border-gray-200 rounded text-sm text-gray-700">
             <p>
-              <strong>File:</strong> {file.name}
+              <strong>📄 File:</strong> {file.name}
             </p>
             <p>
-              <strong>Size:</strong> {(file.size / 1024).toFixed(2)} KB
+              <strong>📦 Size:</strong> {(file.size / 1024).toFixed(2)} KB
             </p>
             <p>
-              <strong>Parsed Entries:</strong> {entries?.length ?? 0}
+              <strong>✅ Parsed Entries:</strong> {entries?.length ?? 0}
             </p>
           </div>
         )}
-        <Button onClick={handleUpload} disabled={isSubmitting || !entries}>
+        <Button
+          onClick={handleUpload}
+          disabled={isSubmitting || !entries}
+          className="mt-4"
+        >
           {isSubmitting ? 'Uploading...' : 'Upload Telemetry Data'}
         </Button>
       </div>
