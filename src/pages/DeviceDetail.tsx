@@ -28,16 +28,16 @@ export default function DeviceDetail() {
   useEffect(() => {
     if (!id) return;
 
-    const getTelemetry = async () => {
+    const fetchTelemetry = async () => {
       try {
-        const result = await fetchTelemetryData(id, days);
-        setData(result?.telemetry);
+        const telemetryResponse = await fetchTelemetryData(id, days);
+        setData(telemetryResponse.telemetry);
       } catch (error) {
         console.error(error);
       }
     };
 
-    getTelemetry();
+    fetchTelemetry();
   }, [id, days]);
 
   return (

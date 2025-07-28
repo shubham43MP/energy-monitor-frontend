@@ -70,8 +70,8 @@ export default function CreateTelemetry() {
     setIsSubmitting(true);
 
     try {
-      const response = await uploadTelemetryData(entries);
-      if (response) {
+      const uploadResponse = await uploadTelemetryData(entries);
+      if (uploadResponse) {
         alert('Telemetry data sent successfully!');
         setFile(null);
         setEntries(null);

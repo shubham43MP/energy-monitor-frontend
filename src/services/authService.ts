@@ -7,8 +7,8 @@ export const loginUser = async ({
   email: string;
   password: string;
 }) => {
-  const res = await authApi.post('/user/login', { email, password });
-  return res.data.token;
+  const loginResponse = await authApi.post('/user/login', { email, password });
+  return loginResponse.data.token;
 };
 
 export const registerUser = async ({
