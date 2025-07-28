@@ -12,6 +12,7 @@ export default function CreateTelemetry() {
   const [entries, setEntries] = useState<TelemetryEntry[] | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { id } = useParams<{ id: string }>();
+
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
@@ -81,9 +82,8 @@ export default function CreateTelemetry() {
     } catch (error) {
       console.error('Upload error:', error);
       alert('An error occurred while uploading data.');
-    } finally {
-      setIsSubmitting(false);
     }
+    setIsSubmitting(false);
   };
 
   return (

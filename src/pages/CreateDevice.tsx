@@ -54,9 +54,8 @@ export default function CreateDevice() {
     } catch (err) {
       setError('Failed to create device');
       console.error(err);
-    } finally {
-      setLoading(false);
     }
+    setLoading(false);
   };
 
   return (
