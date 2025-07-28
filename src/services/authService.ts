@@ -1,4 +1,4 @@
-import { api } from './api';
+import { authApi } from '.';
 
 export const loginUser = async ({
   email,
@@ -7,7 +7,7 @@ export const loginUser = async ({
   email: string;
   password: string;
 }) => {
-  const res = await api.post('/user/login', { email, password });
+  const res = await authApi.post('/user/login', { email, password });
   return res.data.token;
 };
 
@@ -20,5 +20,5 @@ export const registerUser = async ({
   email: string;
   password: string;
 }) => {
-  await api.post('/user/create', { username, email, password });
+  await authApi.post('/user/create', { username, email, password });
 };

@@ -1,19 +1,19 @@
+// src/api/createApi.ts
 import axios from 'axios';
-const BASE_URL = 'http://192.168.29.135:3001/api/v1'; // import.meta.env.VITE_API_BASE_URL
 
-export const api = axios.create({
-  baseURL: BASE_URL,
-});
+export const createApi = (baseURL: string) => {
+  const instance = axios.create({ baseURL });
 
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
+  instance.interceptors.request.use(
+    (config) => {
+      const token = localStorage.getItem('token');
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+      return config;
+    },
+    (error) => Promise.reject(error)
+  );
+
+  return instance;
+};
