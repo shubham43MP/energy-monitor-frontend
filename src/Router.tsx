@@ -1,12 +1,15 @@
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Devices from './pages/Devices';
-import DeviceDetail from './pages/DeviceDetail';
+
 import Header from './components/Header/Header';
 import { useAuth } from './context/AuthContext';
-import CreateDevice from './pages/CreateDevice';
-import CreateTelemetry from './pages/CreateTelemetry';
+import {
+  CreateDevice,
+  CreateTelemetry,
+  DeviceDetail,
+  Devices,
+  Login,
+  Register,
+} from './pages';
 
 export default function AppRoutes() {
   const { token } = useAuth();
