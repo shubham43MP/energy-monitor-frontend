@@ -10,7 +10,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from 'recharts';
-import { SidebarLayout } from '../components';
+import { ChatBot, SidebarLayout } from '../components';
 
 type TelemetryEntry = {
   id: number;
@@ -99,6 +99,7 @@ export default function DeviceDetail() {
           )}
         </div>
       </div>
+      <ChatBot devices={data} />
     </SidebarLayout>
   );
 }
